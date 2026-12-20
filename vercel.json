@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/tonba-solar-freezer.html", "destination": "/tonba.html", "permanent": true },
+    { "source": "/solar-charge-controllers.html", "destination": "/mppt.html", "permanent": true },
+    { "source": "/food-production-equipment.html", "destination": "/food-production.html", "permanent": true }
+  ]
+}
