@@ -36,6 +36,18 @@ def ph(label, cls=""):
     return f'<div class="ph {cls}" role="img" aria-label="Photo coming soon: {e(label)}">Photo: {e(label)}</div>'
 
 
+TONBA_VIDEO = ('<video class="photo video" autoplay muted loop playsinline preload="metadata" '
+               'poster="images/tonba-freezer.jpg" width="1086" height="992" '
+               'aria-label="TONBA Solar Freezer, front view with its control panel">'
+               '<source src="images/tonba-freezer.mp4" type="video/mp4">'
+               '<img class="photo" src="images/tonba-freezer.jpg" alt="TONBA Solar Freezer, front view" width="1086" height="992">'
+               '</video>')
+
+
+def img(src, alt, w, h):
+    return f'<img class="photo" src="{e(src)}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy">'
+
+
 def tbc(v):
     return '<span class="tbc">To be confirmed</span>' if v is None else e(v)
 
@@ -109,7 +121,7 @@ def cta(heading="Talk to us about your project.", sub="Send us a message on What
 </section>"""
 
 
-def product_page(fname, eyebrow, name, tagline, intro, features, specs, photo_label, cta_head):
+def product_page(fname, eyebrow, name, tagline, intro, features, specs, photo_label, cta_head, media=None):
     feats = "".join(f'<div class="feature"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in features)
     body = f"""<section class="hero">
   <div class="wrap reveal">
@@ -120,7 +132,7 @@ def product_page(fname, eyebrow, name, tagline, intro, features, specs, photo_la
       <a class="btn" href="{WA}" target="_blank" rel="noopener">Ask for a price</a>
       <a class="btn ghost" href="#specs">See specifications</a>
     </div>
-    <div class="media">{ph(photo_label)}</div>
+    <div class="media">{media or ph(photo_label)}</div>
   </div>
 </section>
 <section>
@@ -144,13 +156,15 @@ def product_page(fname, eyebrow, name, tagline, intro, features, specs, photo_la
 def main():
     # ---------------- Home ----------------
     tiles = [
-        ("tonba-solar-freezer.html", "TONBA Solar Freezer", "Keeps food frozen on solar power.", "TONBA Solar Freezer"),
+        ("tonba-solar-freezer.html", "TONBA Solar Freezer", "Keeps food frozen on solar power.",
+         img("images/tonba-freezer-square.jpg", "TONBA Solar Freezer", 800, 800)),
         ("inverters.html", "Inverters", "Steady power for homes and businesses.", "Adroit inverter"),
         ("solar-charge-controllers.html", "MPPT Solar Charge Controllers", "More energy from every solar panel.", "MPPT charge controller"),
         ("food-production-equipment.html", "Food-Production Equipment", "Machines and controllers for food businesses.", "Food-production equipment"),
     ]
     tile_html = "".join(
-        f'<a class="tile reveal" href="{h}"><h3>{e(t)}</h3><p>{e(s)}</p><span class="link-more">Learn more</span>{ph(p, "square")}</a>'
+        f'<a class="tile reveal" href="{h}"><h3>{e(t)}</h3><p>{e(s)}</p><span class="link-more">Learn more</span>'
+        f'{p if p.startswith("<") else ph(p, "square")}</a>'
         for h, t, s, p in tiles)
     home = f"""<section class="hero">
   <div class="wrap reveal">
@@ -161,7 +175,7 @@ def main():
       <a class="btn" href="tonba-solar-freezer.html">Learn more</a>
       <a class="btn ghost" href="{WA}" target="_blank" rel="noopener">Ask for a price</a>
     </div>
-    <div class="media">{ph("TONBA Solar Freezer (main product photo)")}</div>
+    <div class="media">{TONBA_VIDEO}</div>
   </div>
 </section>
 <section class="alt">
@@ -205,7 +219,7 @@ def main():
          ("Energy use per day", None),
          ("Dimensions and weight", None),
          ("Warranty", None)],
-        "TONBA Solar Freezer", "Ready to go solar for your cold storage?")
+        "TONBA Solar Freezer", "Ready to go solar for your cold storage?", media=TONBA_VIDEO)
 
     product_page(
         "inverters.html", "Power backup", "Inverters",

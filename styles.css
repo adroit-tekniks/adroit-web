@@ -120,6 +120,8 @@ h3 { font-size: 24px; font-weight: 600; }
 .ph.square { aspect-ratio: 1 / 1; }
 .ph.tall { aspect-ratio: 4 / 5; }
 .photo { width: 100%; border-radius: var(--radius); object-fit: cover; }
+.hero .media .video { display: block; max-width: 760px; height: auto; aspect-ratio: 1086 / 992; margin: 0 auto; background: #e8e8ed; }
+.tile .photo { aspect-ratio: 1 / 1; height: auto; }
 
 /* ---------- Product tiles ---------- */
 .grid { display: grid; gap: 22px; }
